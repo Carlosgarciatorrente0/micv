@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Interactivo - Ana María González</title>
+    <meta name="description" content="Currículum interactivo de Ana María González - Desarrolladora Full Stack">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            min-height: 90vh;
+            position: relative;
+            z-index: 10;
+            animation: slideInUp 1s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #3498db, #9b59b6, #e74c3c, #f39c12);
+            background-size: 300% 300%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: pulse 3s ease-in-out infinite, rotateGradient 5s linear infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #3498db, #9b59b6, #e74c3c, #f39c12);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotateGradient 3s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotateGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .main-content {
+            padding: 40px;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(52,152,219,0.1)"/><circle cx="80" cy="80" r="1.5" fill="rgba(155,89,182,0.1)"/><circle cx="40" cy="60" r="0.8" fill="rgba(231,76,60,0.1)"/></svg>');
+            background-size: 200px 200px;
+            animation: movePattern 30s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(200px, 200px); }
+        }
+
+        .header {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            animation: slideInRight 1s ease-out 0.8s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 300;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            animation: expandLine 2s ease-out 1.5s forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 100%; }
+        }
+
+        .job-title {
+            font-size: 1.4em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            animation: typewriter 3s steps(30) 2s forwards;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+        }
+
+        @keyframes typewriter {
+            to { width: 100%; }
+        }
+
+        .section {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .section:nth-child(even) { animation-delay: 0.2s; }
+        .section:nth-child(odd) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid transparent;
+            background: linear-gradient(90deg, #3498db, #9b59b6) no-repeat bottom;
+            background-size: 0% 3px;
+            display: inline-block;
+            animation: expandBorder 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes expandBorder {
+            to { background-size: 100% 3px; }
+        }
+
+        .editable {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .editable:focus {
+            outline: none;
+            background: rgba(52, 152, 219, 0.1);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+            transform: scale(1.02);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 1s; }
+        .contact-item:nth-child(2) { animation-delay: 1.2s; }
+        .contact-item:nth-child(3) { animation-delay: 1.4s; }
+        .contact-item:nth-child(4) { animation-delay: 1.6s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            fill: #3498db;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(52, 152, 219, 0.3));
+        }
+
+        .contact-item:hover .contact-icon {
+            fill: #e74c3c;
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .skill-bar {
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+
+        .skill-bar:nth-child(1) { animation-delay: 2s; }
+        .skill-bar:nth-child(2) { animation-delay: 2.2s; }
+        .skill-bar:nth-child(3) { animation-delay: 2.4s; }
+        .skill-bar:nth-child(4) { animation-delay: 2.6s; }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .skill-name {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #f39c12);
+            border-radius: 5px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before, .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #9b59b6, #e74c3c);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .experience-item:hover, .education-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .experience-item:hover::before, .education-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+
+        .item-date {
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        .item-company {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .edit-mode-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .edit-mode-toggle:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.4);
+        }
+
+        .languages {
+            position: relative;
+            z-index: 1;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .language-item:nth-child(1) { animation-delay: 2.8s; }
+        .language-item:nth-child(2) { animation-delay: 3s; }
+        .language-item:nth-child(3) { animation-delay: 3.2s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .language-level {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .language-level:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 10px;
+            }
+            
+            .edit-mode-toggle {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            h1 { font-size: 2.2em; }
+            .profile-img { width: 120px; height: 120px; }
+        }
+
+        .welcome-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 10000;
+            animation: welcomeAnimation 4s ease-in-out forwards;
+        }
+
+        @keyframes welcomeAnimation {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+                pointer-events: none;
+            }
+        }
+
+        textarea.editable {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .social-link:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <div class="welcome-message">
+        <h2>¡Bienvenido a mi CV Interactivo! 🚀</h2>
+        <p>Explora mi experiencia profesional</p>
+    </div>
+
+    <button class="edit-mode-toggle" onclick="toggleEditMode()">
+        ✏️ Modo Edición
+    </button>
+
+    <div class="social-links">
+        <a href="#" class="social-link" title="LinkedIn">💼</a>
+        <a href="#" class="social-link" title="GitHub">🔗</a>
+        <a href="#" class="social-link" title="Email">📧</a>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="profile-section">
+                <div class="profile-img" onclick="changeProfilePic()">AM</div>
+                <h2 class="editable" contenteditable="false">Ana María González</h2>
+            </div>
+
+            <div class="section">
+                <h3>Contacto</h3>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span class="editable" contenteditable="false">ana.gonzalez@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span class="editable" contenteditable="false">+34 123 456 789</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span class="editable" contenteditable="false">Madrid, España</span>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                    <span class="editable" contenteditable="false">linkedin.com/in/ana-gonzalez</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Habilidades</h3>
+                <div id="skills-container">
+                    <div class="skill-bar">
+                        <div class="skill-name editable" contenteditable="false">JavaScript</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%" onclick="adjustSkill(this)"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name editable" contenteditable="false">Python</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%" onclick="adjustSkill(this)"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name editable" contenteditable="false">React</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%" onclick="adjustSkill(this)"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name editable" contenteditable="false">SQL</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%" onclick="adjustSkill(this)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section languages">
+                <h3>Idiomas</h3>
+                <div id="languages-container">
+                    <div class="language-item">
+                        <span class="editable" contenteditable="false">Español</span>
+                        <span class="language-level" onclick="cycleLanguageLevel(this)">Nativo</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="editable" contenteditable="false">Inglés</span>
+                        <span class="language-level" onclick="cycleLanguageLevel(this)">Avanzado</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="editable" contenteditable="false">Francés</span>
+                        <span class="language-level" onclick="cycleLanguageLevel(this)">Intermedio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1 class="editable" contenteditable="false">Ana María González</h1>
+                <div class="job-title editable" contenteditable="false">Desarrolladora Full Stack Senior</div>
+                <div class="section">
+                    <h2>Perfil Profesional</h2>
+                    <textarea class="editable" contenteditable="false" readonly>Desarrolladora Full Stack con más de 5 años de experiencia en el desarrollo de aplicaciones web modernas. Especializada en JavaScript, Python y frameworks como React y Django. Apasionada por crear soluciones innovadoras y eficientes que mejoren la experiencia del usuario. Mi enfoque se centra en escribir código limpio, escalable y mantener las mejores prácticas de desarrollo.</textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Experiencia Profesional</h2>
+                <div id="experience-container">
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Desarrolladora Full Stack Senior</div>
+                                <div class="item-company editable" contenteditable="false">TechCorp Solutions</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2021 - Presente</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>• Liderazgo de un equipo de 4 desarrolladores en proyectos web complejos
+• Desarrollo de APIs RESTful con Python/Django para aplicaciones empresariales
+• Implementación de interfaces de usuario responsivas con React y TypeScript
+• Mejora del rendimiento de aplicaciones existentes en un 40%
+• Implementación de metodologías ágiles y DevOps</textarea>
+                    </div>
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Desarrolladora Frontend</div>
+                                <div class="item-company editable" contenteditable="false">Digital Innovations</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2019 - 2021</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>• Desarrollo de aplicaciones web con React y Vue.js
+• Colaboración estrecha con diseñadores UX/UI para implementar interfaces intuitivas
+• Optimización de código para mejorar la velocidad de carga en un 30%
+• Implementación de testing automatizado con Jest y Cypress
+• Participación en la migración de aplicaciones legacy</textarea>
+                    </div>
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Desarrolladora Junior</div>
+                                <div class="item-company editable" contenteditable="false">StartUp Tech</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2018 - 2019</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>• Desarrollo de componentes frontend con HTML5, CSS3 y JavaScript
+• Colaboración en el desarrollo de MVP para aplicaciones móviles
+• Participación en code reviews y mejora continua de procesos
+• Aprendizaje y aplicación de mejores prácticas de desarrollo</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Educación</h2>
+                <div id="education-container">
+                    <div class="education-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Ingeniería Informática</div>
+                                <div class="item-company editable" contenteditable="false">Universidad Politécnica de Madrid</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2015 - 2019</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>Grado en Ingeniería Informática con especialización en Desarrollo de Software. Proyecto fin de grado sobre aplicaciones web progresivas con calificación de Matrícula de Honor. Formación integral en algoritmos, estructuras de datos, ingeniería de software y bases de datos.</textarea>
+                    </div>
+                    <div class="education-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Certificación AWS Solutions Architect</div>
+                                <div class="item-company editable" contenteditable="false">Amazon Web Services</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2023</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>Certificación profesional en arquitectura de soluciones en la nube. Conocimientos avanzados en servicios AWS, escalabilidad, seguridad y optimización de costos en entornos cloud.</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Proyectos Destacados</h2>
+                <div id="projects-container">
+                    <div class="education-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">E-commerce Platform</div>
+                                <div class="item-company editable" contenteditable="false">Proyecto Personal</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2023</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly>Plataforma de comercio electrónico desarrollada con React, Node.js y MongoDB. Incluye sistema de pagos, gestión de inventario, panel de administración y diseño responsive. Implementada con Docker y desplegada en AWS.</textarea>
+                    </div>
+                    <div class="education-item">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title editable" contenteditable="false">Task Management App</div>
+                                <div class="item-company editable" contenteditable="false">Freelance</div>
+                            </div>
+                            <div class="item-date editable" contenteditable="false">2022</div>
+                        </div>
+                        <textarea class="editable" contenteditable="false" readonly">Aplicación web para gestión de tareas y proyectos desarrollada para PYME. Frontend en Vue.js, backend en Python/Django con API REST. Incluye autenticación, roles de usuario, notificaciones en tiempo real y reportes.</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let editMode = false;
+
+        // Crear partículas flotantes
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 4 + 2) + 'px';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            const editables = document.querySelectorAll('.editable');
+            const button = document.querySelector('.edit-mode-toggle');
+            
+            editables.forEach(el => {
+                if (editMode) {
+                    el.contentEditable = true;
+                    if (el.tagName.toLowerCase() === 'textarea') {
+                        el.removeAttribute('readonly');
+                    }
+                    el.style.border = '2px dashed rgba(52, 152, 219, 0.5)';
+                } else {
+                    el.contentEditable = false;
+                    if (el.tagName.toLowerCase() === 'textarea') {
+                        el.setAttribute('readonly', true);
+                    }
+                    el.style.border = 'none';
+                }
+            });
+            
+            button.innerHTML = editMode ? '💾 Guardar' : '✏️ Modo Edición';
+            button.style.background = editMode ? 
+                'linear-gradient(45deg, #e74c3c, #f39c12)' : 
+                'linear-gradient(45deg, #3498db, #2ecc71)';
+                
+            if (!editMode) {
+                showSaveMessage();
+            }
+        }
+
+        function showSaveMessage() {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, #2ecc71, #27ae60);
+                color: white;
+                padding: 20px 30px;
+                border-radius: 10px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: saveAnimation 2s ease-in-out forwards;
+            `;
+            message.innerHTML = '✅ ¡Cambios guardados!';
+            document.body.appendChild(message);
+            
+            setTimeout(() => message.remove(), 2000);
+        }
+
+        function adjustSkill(element) {
+            if (!editMode) return;
+            const currentWidth = parseInt(element.style.width);
+            const newWidth = (currentWidth + 10) % 110;
+            element.style.width = newWidth + '%';
+        }
+
+        function cycleLanguageLevel(element) {
+            if (!editMode) return;
+            const levels = ['Básico', 'Intermedio', 'Avanzado', 'Nativo'];
+            const currentIndex = levels.indexOf(element.textContent);
+            const nextIndex = (currentIndex + 1) % levels.length;
+            element.textContent = levels[nextIndex];
+        }
+
+        function changeProfilePic() {
+            if (!editMode) return;
+            const initials = prompt('Ingresa tus iniciales para el avatar (máximo 3 caracteres):', 'AM');
+            if (initials && initials.length <= 3) {
+                document.querySelector('.profile-img').textContent = initials.toUpperCase();
+            }
+        }
+
+        // Animaciones de carga
+        window.addEventListener('load', function() {
+            createParticles();
+            
+            // Animar barras de habilidades con retraso
+            setTimeout(() => {
+                const skillBars = document.querySelectorAll('.progress-fill');
+                skillBars.forEach((bar, index) => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, index * 200);
+                });
+            }, 2000);
+            
+            // Remover mensaje de bienvenida
+            setTimeout(() => {
+                const welcome = document.querySelector('.welcome-message');
+                if (welcome) welcome.remove();
+            }, 4000);
+        });
+
+        // Efectos de hover mejorados
+        document.addEventListener('mouseover', function(e) {
+            if (e.target.matches('.experience-item, .education-item')) {
+                e.target.style.transform = 'translateY(-8px) scale(1.02)';
+            }
+        });
+
+        document.addEventListener('mouseout', function(e) {
+            if (e.target.matches('.experience-item, .education-item')) {
+                e.target.style.transform = 'translateY(0) scale(1)';
+            }
+        });
+
+        // Agregar estilos dinámicos para animación de guardado
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes saveAnimation {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.5);
+                }
+                20% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.1);
+                }
+                80% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto parallax sutil en scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.profile-img, .floating-particles');
+            parallaxElements.forEach(el => {
+                el.style.transform = `translateY(${scrolled * 0.1}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
